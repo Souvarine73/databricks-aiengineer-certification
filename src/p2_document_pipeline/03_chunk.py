@@ -47,3 +47,18 @@ chunks.write.mode("overwrite").saveAsTable(f"{CATALOG}.{SCHEMA}.chunks")
 spark.sql(f"ALTER TABLE {CATALOG}.{SCHEMA}.chunks SET TBLPROPERTIES (delta.enableChangeDataFeed = true)")
 
 display(spark.table(f"{CATALOG}.{SCHEMA}.chunks").select("path", "chunk_id", "chunk_position", "doc_type"))
+
+# COMMAND ----------
+
+# Tamaño de cada chunk: lo que se embebe vs lo que se devuelve al LLM
+display(
+    spark.table(f"{CATALOG}.{SCHEMA}.chunks")
+    .select(
+        "path",
+        "chunk_position",
+        F.length("chunk_to_embed").alias("chars_embed"),        # texto que entra al embedding model
+        F.length("chunk_to_retrieve").alias("chars_retrieve"),  # texto que verá el LLM
+        (F.length("chunk_to_embed") / 4).cast("int").alias("approx_tokens_embed"),  # estimación: 1 token ≈ 4 caracteres
+    )
+    .orderBy("path", "chunk_position")
+)
