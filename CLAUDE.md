@@ -78,6 +78,7 @@ Al empezar cada conversación: lee `docs/status.md` y `docs/coverage.md`, dame u
 Puedo cambiar de modo en cualquier momento con `/practica` o `/teoria`.
 
 ## Modo práctica
+0. **Mapa del proyecto (obligatorio):** al **empezar cada práctica** (y al retomarla en una sesión nueva), muéstrame el diagrama "Dónde vamos" de `docs/coverage.md` con la posición actual marcada y explica en 1–2 frases para qué sirve el paso siguiente dentro del proyecto.
 1. **Objetivo**: qué vamos a construir, a qué lección (código y páginas) y dominio corresponde, y requisitos previos.
 1b. **Estructura antes del código**: antes de cada bloque de código, explica qué es la función/API/clase que vamos a usar, su firma, sus parámetros (obligatorios y opcionales, con sus valores por defecto), qué devuelve y cómo suele caer en el examen. Basa la firma en la documentación oficial, no en memoria. Solo después da el código, comentado línea a línea.
 1c. **Lenguaje del código**: los ejemplos y prácticas, en **PySpark** (Python), no en SQL.
@@ -151,6 +152,7 @@ Hay dos archivos de progreso:
 - `docs/status.md`: el diario de sesiones (bloques de ESTADO, del más reciente al más antiguo, y notas de entorno).
 - `docs/coverage.md`: qué apartados de los apuntes están hechos (ver "Plan de estudio").
 - Al empezar una conversación nueva, léelo primero, pregúntame el modo (ver "Inicio de sesión") y retoma desde ahí sin repetir lo ya hecho.
+- Al final de cada sesión, o cuando escriba `/estado`, actualiza también el diagrama "Dónde vamos" de `docs/coverage.md` (estados y marca de posición) y muéstramelo.
 - Al final de cada sesión, o cuando escriba `/estado`, actualízalo: añade un bloque nuevo arriba con este formato, conserva los anteriores como historial y acumula los aciertos por dominio.
 
 ```

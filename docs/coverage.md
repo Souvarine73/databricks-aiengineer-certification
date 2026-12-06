@@ -8,6 +8,35 @@ Una fila por apartado de `Databricks_GenAI_Engineer_Associate_Study_Notes.md`, e
 - FE (disponibilidad en Free Edition): ✅ verificado · ❓ por comprobar en el workspace
 - D: dominio del examen (D1–D6); orientativo
 
+## Dónde vamos (mapa del proyecto)
+Objetivo: un agente RAG completo, del PDF al despliegue. Cada práctica aporta una pieza. Actualiza este bloque (estados y marca "estamos aquí") al cerrar cada paso.
+
+```
+PROYECTO COMPLETO
+P1 ✅ ─► P2 🟡 ─► P3 ⬜ ─► P4 ⬜ ─► P5 ⬜ ─► P6 ⬜ ─► P7 ⬜ ─► P8 ⬜ ─► P9 ⬜
+setup   docs →    índice   tools    agente   Agent    eval     monitor  deploy
+        chunks    búsqueda MCP/UC   +tracing Bricks   offline  online
+        (D2)      (D4)     (D4)     (D3)     (D1)     (D6)     (D6)     (D4)
+         ▲
+         └── estamos aquí
+
+DENTRO DE P2 (RAG04: preparar los datos para RAG, D2)
+PDFs en Volume
+   │
+   ▼ 01_parse_documents ✅  ai_parse_document → elementos (title, text, table...)
+   │                        + filtrar ruido (header/footer/page_number) → doc_elements
+   ▼ 02_classify_extract ✅ ai_classify → doc_type (user_manual / invoice)
+   │                        ai_extract → campos del invoice
+   ▼ 03_chunk ✅            ai_prep_search → chunks automáticos
+   │                        tabla `chunks` + doc_type + CDF activado
+   │                        (medidos: 270–850 tokens, invoice troceado de más)
+   ▼ 04_chunk_by_section ◄── AHORA: chunking propio por section_header
+   │                        para COMPARAR con el automático
+   ▼ Cierre RAG04: quiz + /glosario
+   │
+   ▼ (P3) índice AI Search sobre `chunks` (necesita el CDF ya activado)
+```
+
 ## Proyecto (prácticas que van creciendo)
 | # | Práctica | Lecciones | Estado |
 |---|---|---|---|
