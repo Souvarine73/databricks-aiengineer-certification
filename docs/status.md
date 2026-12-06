@@ -1,5 +1,17 @@
 # Progreso – Databricks GenAI Engineer Associate
 
+## ESTADO – 6-dic-2026 (sesión 10, modo práctica / cierre de RAG04 + P2)
+Prácticas completadas: **P2 ✅**. `03_chunk` ejecutado: tabla `chunks` (manual 4 chunks de ~270–850 tokens, invoice 2) con `doc_type` + CDF. Nuevo `04_chunk_by_section.py`: chunking propio por `section_header` (cumulative sum con `Window` → `section_id`; `sort_array(collect_list(struct(pos, content)))` + `concat_ws`), título fusionado con la sección 1 (`F.greatest`) → tabla `chunks_by_section` (manual 9 chunks de ~230–720 caracteres, invoice 1) con CDF activado y verificado con `SHOW TBLPROPERTIES`.
+Lecciones cubiertas: **RAG04 completa** (teoría + práctica + quiz 5/5 + glosario). E1 (crear el índice) queda para P3.
+Recursos creados en el workspace (y si siguen activos): tablas `chunks` y `chunks_by_section` en `workspace.genai_cert` (con CDF; sin coste, se mantienen). Nada que parar o borrar.
+Aciertos por dominio: D1 27/29 · D2 9/9 · D3 8/9 · D4 10/12 · D5 4/4 · D6 5/7
+Puntos débiles: los de la sesión 9 siguen vigentes (sistema externo ↔ agent endpoint, provisioned throughput en on-call, inference tables y migración). RAG04 sin fallos.
+Notas técnicas:
+- `ai_prep_search` no da resultados estables: el manual dio 2 chunks el 22-nov y 4 el 6-dic. Sin parámetro conocido para controlar el tamaño.
+- Chunking por estructura: nunca parte tablas; fusionar el título/subtítulo (sección 0) con la sección 1 evita un chunk de solo 81 caracteres. Los documentos sin headers (invoice) quedan en un solo chunk.
+- Procedimiento nuevo (CLAUDE.md): mostrar el diagrama "Dónde vamos" de `docs/coverage.md` al empezar cada práctica y al cerrar sesión.
+Siguiente paso recomendado: RAG06 (AI Search on Databricks, p. 40) y P3. **Antes de P3, comprobar en el workspace que Vector Search está disponible en Free Edition** (y Genie Agents / Lakebase para RAG01 · C1 y E1). Decidir sobre qué tabla se crea el índice (`chunks_by_section` o `chunks`). Mini-simulacro tras RAG06.
+
 ## ESTADO – 25-nov-2026 (sesión 9, modo teoría)
 Prácticas completadas: sin cambios (P2 sigue 🟡; no se tocó el workspace).
 Lecciones cubiertas: sin cambios en coverage.md. Preguntas 21–25 del simulacro externo: P23 (information extraction) y P24 (`ai_extract` + `ai_classify`) acertadas; P21 (bot de Slack → handler + service principal OAuth) no la sabía; P22 (dashboard on-call) acertó solo B, faltó C; P25 (migración a AI Gateway inference tables) cuenta como fallo a petición: no la sabía, acertó B y D deduciendo con ayuda.

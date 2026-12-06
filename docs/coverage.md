@@ -13,12 +13,12 @@ Objetivo: un agente RAG completo, del PDF al despliegue. Cada práctica aporta u
 
 ```
 PROYECTO COMPLETO
-P1 ✅ ─► P2 🟡 ─► P3 ⬜ ─► P4 ⬜ ─► P5 ⬜ ─► P6 ⬜ ─► P7 ⬜ ─► P8 ⬜ ─► P9 ⬜
+P1 ✅ ─► P2 ✅ ─► P3 ⬜ ─► P4 ⬜ ─► P5 ⬜ ─► P6 ⬜ ─► P7 ⬜ ─► P8 ⬜ ─► P9 ⬜
 setup   docs →    índice   tools    agente   Agent    eval     monitor  deploy
         chunks    búsqueda MCP/UC   +tracing Bricks   offline  online
         (D2)      (D4)     (D4)     (D3)     (D1)     (D6)     (D6)     (D4)
-         ▲
-         └── estamos aquí
+                         ▲
+                         └── estamos aquí
 
 DENTRO DE P2 (RAG04: preparar los datos para RAG, D2)
 PDFs en Volume
@@ -30,18 +30,18 @@ PDFs en Volume
    ▼ 03_chunk ✅            ai_prep_search → chunks automáticos
    │                        tabla `chunks` + doc_type + CDF activado
    │                        (medidos: 270–850 tokens, invoice troceado de más)
-   ▼ 04_chunk_by_section ◄── AHORA: chunking propio por section_header
-   │                        para COMPARAR con el automático
-   ▼ Cierre RAG04: quiz + /glosario
+   ▼ 04_chunk_by_section ✅ chunking propio por section_header → `chunks_by_section`
+   │                        (manual 9 chunks, invoice 1; título fusionado con sección 1; CDF activado)
+   ▼ Cierre RAG04 ✅ (E1 → P3; quiz 5/5 y glosario hechos)
    │
-   ▼ (P3) índice AI Search sobre `chunks` (necesita el CDF ya activado)
+   ▼ (P3) ◄── AHORA: índice AI Search sobre `chunks_by_section` o `chunks` (CDF ya activado)
 ```
 
 ## Proyecto (prácticas que van creciendo)
 | # | Práctica | Lecciones | Estado |
 |---|---|---|---|
 | P1 | Setup, Playground, `ai_query` | M01, M02 | ✅ |
-| P2 | Pipeline de documentos → chunks en Delta + CDF | RAG04 | 🟡 (parse, classify, extract y prueba de `ai_prep_search` hechos; falta tabla `chunks` + CDF) |
+| P2 | Pipeline de documentos → chunks en Delta + CDF | RAG04 | ✅ (código completo: `chunks` y `chunks_by_section` con CDF; falta cerrar RAG04 con quiz y glosario) |
 | P3 | Retrieval: índice AI Search, modos de búsqueda, Genie Agent / Lakebase | RAG01, RAG06, RAG08 | ⬜ |
 | P4 | Tools: UC functions, MCP, Genie como tool, Unity Gateway | AGT01, DEP3·A | ⬜ |
 | P5 | Agente con frameworks + orquestación + multi-agente + tracing | AGT04, DEP3·B | ⬜ |
@@ -96,18 +96,18 @@ PDFs en Volume
 ## RAG04 — Document Parsing and Chunking (p. 33)
 | Apartado | Tipo | D | Teoría | Práctica | Quiz |
 |---|---|---|---|---|---|
-| A1 Document processing pipeline | 📘 | D2 | ✅ | – | ⬜ |
-| B1 `ai_parse_document` | 🛠️ FE ✅ | D2 | ✅ | ✅ P2 (v2.0, `doc_elements`) | ⬜ |
-| C `variant_explode` | 🛠️ | D2 | ✅ | 🟡 P2 (usado `posexplode`; `variant_explode` en LATERAL solo en teoría) | ⬜ |
-| C1 `ai_classify` | 🛠️ | D2 | ✅ | ✅ P2 (v2.1, por documento) | ⬜ |
-| C2 `ai_extract` | 🛠️ | D2 | ✅ | ✅ P2 (v2.1, `invoice_fields`) | ⬜ |
-| D1 `ai_prep_search` | 🛠️ FE ✅ (Beta, DBR 18.2+) | D2 | ✅ | ✅ P2 (probado; 2 chunks en el manual) | ⬜ |
-| D2 Chunking strategy | 📘 | D2 | 🟡 (granularidad vista; overlap y límites por cerrar) | – | ⬜ |
-| D3 Embed vs retrieve columns | 📘 | D2 | 🟡 (visto en la salida real) | ⬜ P2 (tabla `chunks`) | ⬜ |
+| A1 Document processing pipeline | 📘 | D2 | ✅ | – | ✅ |
+| B1 `ai_parse_document` | 🛠️ FE ✅ | D2 | ✅ | ✅ P2 (v2.0, `doc_elements`) | ✅ |
+| C `variant_explode` | 🛠️ | D2 | ✅ | 🟡 P2 (usado `posexplode`; `variant_explode` en LATERAL solo en teoría) | ✅ |
+| C1 `ai_classify` | 🛠️ | D2 | ✅ | ✅ P2 (v2.1, por documento) | ✅ |
+| C2 `ai_extract` | 🛠️ | D2 | ✅ | ✅ P2 (v2.1, `invoice_fields`) | ✅ |
+| D1 `ai_prep_search` | 🛠️ FE ✅ (Beta, DBR 18.2+) | D2 | ✅ | ✅ P2 (probado; 2 chunks en el manual) | ✅ |
+| D2 Chunking strategy | 📘 | D2 | ✅ (auto vs por estructura; límite de tokens del embedding model) | ✅ P2 (`04_chunk_by_section`) | ✅ |
+| D3 Embed vs retrieve columns | 📘 | D2 | ✅ | ✅ P2 (tabla `chunks`) | ✅ |
 | E1 Creating an index | 🛠️ FE ❓ | D4 | ⬜ | ⬜ P3 | ⬜ |
-| E2 Sync with Change Data Feed | 🛠️ | D2 | ⬜ | ⬜ P2 | ⬜ |
-| F Other AI SQL Functions | 📘 | D4 | ⬜ | – | ⬜ |
-| Glosario | | | ⬜ | | |
+| E2 Sync with Change Data Feed | 🛠️ | D2 | ✅ (CDF = requisito del Delta Sync index) | ✅ P2 (`chunks` y `chunks_by_section`) | ✅ |
+| F Other AI SQL Functions | 📘 | D4 | ✅ | – | ✅ |
+| Glosario | | | ✅ | | |
 
 ## RAG06 — AI Search on Databricks (p. 40)
 | Apartado | Tipo | D | Teoría | Práctica | Quiz |
