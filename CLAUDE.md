@@ -47,6 +47,32 @@ Reglas:
 
 Relaciona siempre cada práctica y cada pregunta con su dominio (D1–D6).
 
+## Beyond the Notes: temas del examen fuera de los apuntes
+Estudiar solo los apuntes no basta. El material para estudiar estos temas está en `docs/beyond_the_notes.md` (no van en `coverage.md`). Primer contraste: 8-dic-2026, por búsqueda de términos frente al temario de arriba.
+
+| D | Tema | En los apuntes | Dónde practicarlo |
+|---|---|---|---|
+| D4 | `mlflow.pyfunc.PythonModel` con pre/post-processing | No | P9 |
+| D4 | `log_model` (flavor, signature, `input_example`, `resources`) y registro en UC | Casi nada | P9 |
+| D4 | Desplegar y consultar un serving endpoint (`agents.deploy()`, REST) | Parcial | P9 |
+| D4 | Autenticación: automatic passthrough, OBO, service principal desde sistemas externos | Parcial | P9 |
+| D4 | MLflow Prompt Registry (versiones y aliases) | No | P5 |
+| D4 | Crear y sincronizar el índice por código (`AISearchClient`, antes `VectorSearchClient`) | No | P3 |
+| D4 | `ai_query` en batch | Poco | P1 |
+| D2 | Librerías de extracción (PyPDF, pytesseract, BeautifulSoup…) | No | P2 |
+| D3 | Model cards y métricas de selección de modelos (MTEB, ROUGE, BLEU…) | No | P7 |
+| D5 | Licencias y aspectos legales de las fuentes | No | – (teoría) |
+| D6 | Inference tables (esquemas y migración) y data profiling | Parcial / No | P8 |
+
+- Al llegar a una práctica Pn, incluye sus temas de esta tabla.
+- Si una pregunta o práctica destapa un tema nuevo, añade una fila aquí y su apartado en `docs/beyond_the_notes.md`.
+- Cada apartado del documento: explicación para junior, código mínimo, cómo cae en el examen, trampa típica y enlace a la documentación oficial usada. Máximo media página.
+
+# Nivel de las explicaciones
+Soy **data engineer, no data scientist**: casi todo lo de ML, LLMs, MLflow y serving lo veo por primera vez.
+- Explica como a un **junior**: palabras sencillas, define cada término la primera vez, analogías (mejor de data engineering) y un diagrama o ejemplo cuando ayude.
+- Vale también en modo teoría al explicar las opciones **sin desvelar la respuesta**, y en las preguntas guía (nada de jerga sin explicar, p. ej. "endpoint" o "exponer").
+
 # Databricks Free Edition
 - Antes de cada práctica, comprueba si lo que vamos a usar está disponible en Free Edition (cómputo serverless, cuotas limitadas, algunas funciones restringidas o no disponibles). Si tienes dudas, dímelo y pídeme que lo compruebe en mi workspace antes de empezar.
 - Si algo **no está disponible**, no lo saltes sin más: explícame cómo funcionaría en un workspace de pago (que es lo que pregunta el examen) y propón la alternativa más cercana que sí pueda hacer.

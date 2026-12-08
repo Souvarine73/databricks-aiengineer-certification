@@ -1,5 +1,14 @@
 # Progreso – Databricks GenAI Engineer Associate
 
+## ESTADO – 8-dic-2026 (sesión 11, modo teoría)
+Prácticas completadas: sin cambios (P1 y P2 ✅; no se tocó el workspace).
+Lecciones cubiertas: sin cambios en coverage.md. Repaso (sistema externo → service principal) acertado. Preguntas de un simulacro externo nuevo: P1 (pre/post-processing → `pyfunc.PythonModel`) fallada a petición, no la entendía; P2 (chain en endpoint propio + `resources`) acertada con ayuda. **P3 (re-ranking) explicada y sin responder.**
+Recursos creados en el workspace (y si siguen activos): ninguno nuevo.
+Aciertos por dominio: D1 27/29 · D2 9/9 · D3 8/9 · D4 12/15 · D5 4/4 · D6 5/7
+Puntos débiles: (1) **MLflow y Model Serving** desde cero: `pyfunc`, `predict()`, log → register → deploy → query, `resources`, qué es un endpoint. (2) Siguen: provisioned throughput en on-call, inference tables y migración.
+Notas: creado `docs/beyond_the_notes.md` (11 temas fuera de los apuntes, para estudiar; código sin probar). CLAUDE.md: lista de esos temas y explicaciones a nivel junior (data engineer), también antes de responder.
+Siguiente paso recomendado: leer los temas 3–6 de `beyond_the_notes.md`; responder la P3 pendiente; después, práctica mínima `pyfunc` (log → register → deploy → query) o RAG06 + P3 (comprobar antes AI Search en Free Edition).
+
 ## ESTADO – 6-dic-2026 (sesión 10, modo práctica / cierre de RAG04 + P2)
 Prácticas completadas: **P2 ✅**. `03_chunk` ejecutado: tabla `chunks` (manual 4 chunks de ~270–850 tokens, invoice 2) con `doc_type` + CDF. Nuevo `04_chunk_by_section.py`: chunking propio por `section_header` (cumulative sum con `Window` → `section_id`; `sort_array(collect_list(struct(pos, content)))` + `concat_ws`), título fusionado con la sección 1 (`F.greatest`) → tabla `chunks_by_section` (manual 9 chunks de ~230–720 caracteres, invoice 1) con CDF activado y verificado con `SHOW TBLPROPERTIES`.
 Lecciones cubiertas: **RAG04 completa** (teoría + práctica + quiz 5/5 + glosario). E1 (crear el índice) queda para P3.
